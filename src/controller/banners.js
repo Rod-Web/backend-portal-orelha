@@ -1,4 +1,4 @@
-import { serviceSelecionarBanners, serviceInserirBanner } from "../service/banners.js";
+import { serviceSelecionarBanners, serviceInserirBanner, serviceDeletarBannerPorId } from "../service/banners.js";
 
 export async function controllerSelecionarBanners(req, res, next){
 
@@ -29,6 +29,16 @@ export async function controllerInserirBanner(req, res, next) {
     const tituloBanner = await serviceInserirBanner(dados);
 
     return res.status(201).json({ tituloBanner });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function controllerDeletarBannerPorId(req, res, next) {
+  try {
+    const { id } = req.params;
+    const banner = await serviceDeletarBannerPorId(id);
+    res.status(200).json(banner);
   } catch (error) {
     next(error);
   }

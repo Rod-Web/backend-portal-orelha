@@ -6,14 +6,14 @@ import { confirmarPermissoesAdmin } from '../middlwares/permissoes/permissaoAdmi
 
 
 
-import {controllerSelecionarBanners, controllerInserirBanner } from '../controller/banners.js'
+import {controllerSelecionarBanners, controllerInserirBanner, controllerDeletarBannerPorId } from '../controller/banners.js'
 
 
 
 import { uploadImagem } from '../middlwares/validacoes/dados/global/img.js';
 import { verificarImagem } from '../middlwares/validacoes/verificadorImagem.js';
 
-import { dadosBanner } from "../middlwares/validacoes/dadosBanners.js";
+import { dadosBanner, validarIdBanner } from "../middlwares/validacoes/dadosBanners.js";
 
 
 
@@ -30,4 +30,13 @@ route_banners.post(
   verificarImagem,
   dadosBanner,
   controllerInserirBanner
+);
+
+route_banners.delete(
+  "/rotasprivadas/deletarBanner/:id",
+  validarAccessMiddlware,
+  autenticar,
+  confirmarPermissoesAdmin,
+  validarIdBanner,
+  controllerDeletarBannerPorId,
 );

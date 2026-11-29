@@ -1,4 +1,4 @@
-import { repositoryBuscarBanners, repositoryCadastrarBanner } from "../repository/banners.js";
+import { repositoryBuscarBanners, repositoryCadastrarBanner, repositoryBuscarBannerPorCampo,repositoryDeletarBannerPorId } from "../repository/banners.js";
 
 import { uploadImg } from '../utils/salvarImgBanner.js';
 
@@ -31,3 +31,24 @@ export async function serviceInserirBanner(dados) {
 
   return dados.titulo;
 };
+
+export async function serviceDeletarBannerPorId(id) {
+
+  const banner = await repositoryBuscarBannerPorCampo("id", id);
+  if(banner.length !== 1) {
+    const erro = new Error("Banner não encontrado.");
+    erro.status = 404
+    throw erro;
+  }
+
+  const affectedRows = await repositoryDeletarBannerPorId(id);
+  
+  if (affectedRows !== 1) {
+    throw new Error(
+      "Não foi possível excluir o banner. Tente novamente ou entre em contato com o suporte.",
+    );
+  }
+  return {
+    mensagem: "Banner " + banner[0].titulo + " excluído com sucesso."
+  };
+}

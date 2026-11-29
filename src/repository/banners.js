@@ -12,3 +12,13 @@ export async function repositoryCadastrarBanner(dados) {
     const [result] = await pool.execute(query, values);
     return result.affectedRows;
 }
+
+export async function repositoryBuscarBannerPorCampo(campo, valor) {
+    const [banners] = await pool.execute(`SELECT * FROM banners WHERE ${campo} = ?`, [valor]);
+    return banners;
+};
+
+export async function repositoryDeletarBannerPorId(id) {
+    const [banner] = await pool.execute(`DELETE FROM banners WHERE id = ?`, [id]);
+    return banner.affectedRows;
+};

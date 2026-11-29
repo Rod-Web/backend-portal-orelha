@@ -1,5 +1,17 @@
 import {validarTitulo} from './dados/trabalho-voluntario/titulo.js'
 import { validarDescricao } from './dados/global/descricao.js';
+import { validarId} from "./dados/global/id.js"
+
+
+export function validarIdBanner(req, res, next) {
+  const { id } = req.params;
+
+  const erro = validarId(id);
+
+  if (erro) return res.status(400).json({ erro });
+
+  next();
+}
 
 export function dadosBanner(req, res, next) {
 
