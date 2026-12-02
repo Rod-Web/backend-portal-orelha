@@ -15,6 +15,7 @@ import { route_pet } from "./routes/pet.js"
 import { route_oportunidade } from "./routes/trabalho-voluntario.js"
 import { route_formularioAdocao } from "./routes/formulario-adocao.js";
 import { route_formularioVoluntariado } from "./routes/formulario-voluntariado.js";
+import { route_banners } from './routes/banners.js';
 
 import { middlewaresError } from './middlwares/validacoes/error/erroGlobal.js';
 
@@ -40,6 +41,7 @@ app.use("/", route_pet);
 app.use('/', route_oportunidade);
 app.use("/", route_formularioAdocao);
 app.use("/", route_formularioVoluntariado);
+app.use("/", route_banners)
 
 app.use(middlewaresError)
 
