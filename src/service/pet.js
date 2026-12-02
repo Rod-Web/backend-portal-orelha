@@ -160,21 +160,24 @@ export async function serviceEditarPet(id, dados, status) {
       return Number(solicitacao.id_pet) === Number(id)
     });
 
-    if (buscador.length === 0) {
-      return null
-    }
+    console.log(buscador)
+    // Caso venha mais de um {} ele só vai ler o primeiro mas deveria analisar todos os itens do objeto para verificar se é possível ou não editar o pet, caso venha um status diferente de "APROVADA" ou "EM_ANALISE" ou "PENDENTE" ele vai permitir a edição do pet.
+    // vamos itinerar
 
-      if(buscador[0].status === "APROVADA"){
-        const erro = new Error("Não foi possível mudar os dados desse pet. Ele já foi adotado pelo " + buscador[0].nome_completo + ".");
+    buscador.forEach(solicitacao => {
+      if(solicitacao.status === "APROVADA"){
+        const erro = new Error("Não foi possível mudar os dados desse pet. Ele já foi adotado pelo " + solicitacao.nome_completo + ".");
         erro.status = 422;
         throw erro;
       }
 
-      if(buscador[0].status === "EM_ANALISE" || buscador[0].status === "PENDENTE") {
-        const erro = new Error("Não foi possível mudar os dados desse pet. Primeiro analise a solicitação do " + buscador[0].nome_completo + ".");
+      if(solicitacao.status === "EM_ANALISE" || solicitacao.status === "PENDENTE") {
+        const erro = new Error("Não foi possível mudar os dados desse pet. Primeiro analise a solicitação do " + solicitacao.nome_completo + ".");
         erro.status = 422;
         throw erro;
-      }    
+      }
+
+    })
 
   }
 
